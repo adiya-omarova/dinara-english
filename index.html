@@ -128,6 +128,13 @@ table.t th{background:var(--brand-soft)}
 .opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
 .q .fb{font-size:.9rem;margin-top:4px;color:var(--muted)}
 .score{font-weight:700;color:var(--brand)}
+.gap{margin-top:14px}
+.gap .bank{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.gap li{margin-bottom:12px;line-height:2.1}
+.gap select{font:inherit;max-width:100%;padding:3px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.gap select.right{background:var(--good-soft);border-color:var(--good);color:var(--good);font-weight:700}
+.gap select.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.gfb{font-size:.9rem;color:var(--muted)}
 /* test */
 .topt{display:inline-block;cursor:pointer}
 .topt input{position:absolute;opacity:0;pointer-events:none}
@@ -210,7 +217,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
   <div class="grid g2">
     <div class="card link" data-go="lessons"><h3>Lessons</h3><p>Lesson notes by date: weekend chat and listening follow-up.</p></div>
     <div class="card link" data-go="speaking"><h3>Speaking</h3><p>8 questions with model answers, grouped in 3 themes. Cover the answer, speak, then check.</p></div>
-    <div class="card link" data-go="vocab"><h3>Vocabulary</h3><p>10 themes with Russian translations, search, hide-translation mode and flashcards.</p></div>
+    <div class="card link" data-go="vocab"><h3>Vocabulary</h3><p>11 themes with Russian translations, search, hide-translation mode and flashcards.</p></div>
     <div class="card link" data-go="grammar"><h3>Grammar</h3><p>15 topics in 4 groups, explained super simply, using sentences from your own answers.</p></div>
     <div class="card link" data-go="practice"><h3>Practice</h3><p>Quick quizzes: choose the right answer and see your score.</p></div>
     <div class="card"><h3>How to study</h3>
@@ -267,7 +274,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 <!-- VOCAB -->
 <section class="page" id="vocab">
   <h1>Vocabulary</h1>
-  <p class="lead">10 themes, every word with its Russian translation. Tick ✔ the words you already know; your progress is saved on this device.</p>
+  <p class="lead">11 themes, every word with its Russian translation. Tick ✔ the words you already know; your progress is saved on this device.</p>
   <div class="toolbar" id="vTools">
     <input type="search" id="vsearch" placeholder="Search English or Russian…">
     <button class="btn" id="hideRu">Hide Russian</button>
@@ -559,6 +566,15 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 <!-- PRACTICE -->
 <section class="page" id="practice">
   <h1>Practice</h1>
+  <div class="card gap" id="gapTask">
+    <h3>Reading: Study skills tips (A2)</h3>
+    <p>1. Read the text on the British Council website. 2. Complete each sentence with a word from the box. Use each word once.</p>
+    <p><a class="btn pri" href="https://learnenglish.britishcouncil.org/free-resources/reading/a2/study-skills-tips" target="_blank" rel="noopener">Open the reading</a></p>
+    <div class="bank" id="gBank"></div>
+    <ol id="gList"></ol>
+    <div class="toolbar"><button class="btn pri" id="gCheck">Check answers</button><button class="btn" id="gReset">Start over</button><span class="score" id="gScore" aria-live="polite"></span></div>
+  </div>
+  <h2 style="margin-top:30px">Grammar practice</h2>
   <p class="lead">Mixed questions from all grammar topics. Tap an answer to check it.</p>
   <div class="toolbar"><span class="score" id="pScore"></span><button class="btn" id="pRestart">New round</button></div>
   <div id="pList" class="card"></div>
@@ -719,6 +735,28 @@ const VOCAB=[
   ["Ensure","гарантировать, обеспечить"],
   ["Enjoyable","приятный"],
   ["Facilities","удобства, оборудование"]]},
+ {id:"study",title:"Study skills tips (A2)",group:"reading",url:"https://learnenglish.britishcouncil.org/free-resources/reading/a2/study-skills-tips",icon:"",cls:"v",words:[
+  ["Language learner","человек, изучающий язык"],
+  ["Suggestion","предложение, совет"],
+  ["Be afraid of","бояться чего-либо"],
+  ["Make a mistake","сделать ошибку"],
+  ["Get something wrong","ошибиться в чём-то"],
+  ["Notice","замечать"],
+  ["Group activity","групповое задание"],
+  ["Communicate","общаться"],
+  ["Opportunity","возможность"],
+  ["Make notes","делать записи, конспектировать"],
+  ["Dictionary","словарь"],
+  ["Meaning","значение"],
+  ["Vocabulary list","список слов"],
+  ["Pronunciation","произношение"],
+  ["Extra practice","дополнительная практика"],
+  ["Improve","улучшать"],
+  ["Self-study material","материалы для самостоятельного изучения"],
+  ["Imagine","представлять себе"],
+  ["Motivation","мотивация"],
+  ["Enjoy the process","получать удовольствие от процесса"],
+  ["It’s never too late","никогда не поздно"]]},
  {id:"answers",title:"Useful phrases from your answers",icon:"",cls:"o",words:[
   ["Pay close attention","уделять пристальное внимание"],
   ["Exhausted","измотанный, совершенно без сил"],
@@ -910,6 +948,35 @@ document.addEventListener("click",e=>{
 $$(".quiz").forEach(box=>{const items=QUIZ.filter(x=>x.t===box.dataset.topic);box.innerHTML=`<h4>Quick practice</h4>`+quizHTML(items)});
 function renderPractice(){const items=shuffle(QUIZ).slice(0,12);$("#pList").innerHTML=quizHTML(items)}
 $("#pRestart").onclick=renderPractice;renderPractice();
+
+/* ---------- GAP FILL: Study skills ---------- */
+const GAPS=[
+["I say new words aloud to practise my ___.","pronunciation"],
+["I don’t know this word, so I’ll look it up in a ___.","dictionary"],
+["Don’t worry about making ___. Everyone gets things wrong sometimes.","mistakes"],
+["He writes short ___ during the lesson and reads them again at home.","notes"],
+["Can you explain the ___ of this phrase? I don’t understand it.","meaning"],
+["The trip to London gave me an ___ to speak English with local people.","opportunity"],
+["She has lost her ___ and doesn’t feel like studying any more.","motivation"],
+["We use language to ___ with other people.","communicate"],
+["He listens to podcasts every day to ___ his listening skills.","improve"],
+["Many students are ___ of speaking in front of the class.","afraid"]];
+function renderGaps(){
+  const bank=shuffle(GAPS.map(g=>g[1]));
+  $("#gBank").innerHTML=bank.map(w=>`<span class="pill">${w}</span>`).join("");
+  $("#gList").innerHTML=GAPS.map((g,i)=>g[0].replace("___",`<select data-i="${i}" aria-label="Missing word ${i+1}"><option value="">choose…</option>${bank.map(w=>`<option>${w}</option>`).join("")}</select>`)).map(x=>`<li>${x}<span class="gfb"></span></li>`).join("");
+  $("#gScore").textContent="";
+}
+$("#gCheck").onclick=()=>{
+  const sel=$$("#gList select"),empty=[...sel].filter(x=>!x.value).length;
+  if(empty){$("#gScore").textContent=`Fill in all the gaps first (${empty} left).`;return}
+  let n=0;
+  sel.forEach(x=>{const a=GAPS[x.dataset.i][1],ok=x.value===a;if(ok)n++;x.className=ok?"right":"wrong";x.disabled=true;x.parentNode.querySelector(".gfb").textContent=ok?" ✔":` ✘ Correct word: ${a}`});
+  $("#gScore").textContent=`Score: ${n} / ${GAPS.length}`;
+};
+$("#gList").addEventListener("change",()=>{$("#gScore").textContent=""});
+$("#gReset").onclick=renderGaps;
+renderGaps();
 
 /* ---------- GRAMMAR CHIPS ---------- */
 const GR=[
