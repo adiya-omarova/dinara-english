@@ -135,6 +135,11 @@ table.t th{background:var(--brand-soft)}
 .gap select.right{background:var(--good-soft);border-color:var(--good);color:var(--good);font-weight:700}
 .gap select.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
 .gfb{font-size:.9rem;color:var(--muted)}
+.mround{border:1px solid var(--line);border-radius:12px;margin-top:10px;padding:0 14px}
+.mround summary{cursor:pointer;padding:12px 0;display:flex;justify-content:space-between;gap:12px}
+.mround .mstate{color:var(--muted);font-size:.9rem;white-space:nowrap}
+.mround .mbody{padding-bottom:12px}
+.gap .bank .pill.used{opacity:.4;text-decoration:line-through}
 /* test */
 .topt{display:inline-block;cursor:pointer}
 .topt input{position:absolute;opacity:0;pointer-events:none}
@@ -218,7 +223,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
     <div class="card link" data-go="lessons"><h3>Lessons</h3><p>Lesson notes by date: weekend chat and listening follow-up.</p></div>
     <div class="card link" data-go="speaking"><h3>Speaking</h3><p>8 questions with model answers, grouped in 3 themes. Cover the answer, speak, then check.</p></div>
     <div class="card link" data-go="vocab"><h3>Vocabulary</h3><p>11 themes with Russian translations, search, hide-translation mode and flashcards.</p></div>
-    <div class="card link" data-go="grammar"><h3>Grammar</h3><p>15 topics in 4 groups, explained super simply, using sentences from your own answers.</p></div>
+    <div class="card link" data-go="grammar"><h3>Grammar</h3><p>16 topics in 4 groups, explained super simply, using sentences from your own answers.</p></div>
     <div class="card link" data-go="practice"><h3>Practice</h3><p>Quick quizzes: choose the right answer and see your score.</p></div>
     <div class="card"><h3>How to study</h3>
       <ul class="tidy"><li>1. Learn 8–10 words</li><li>2. Read the grammar rule</li><li>3. Say the answers out loud</li><li>4. Do the quiz</li></ul></div>
@@ -301,6 +306,30 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
   <h1>Grammar</h1>
   <p class="lead">Short, simple rules. Every example comes from your own lesson answers.</p>
   <div class="chips" id="gChips"></div>
+
+  <div id="g-pres" class="card gcard">
+    <span class="pill">16</span><span class="pill o">Tenses · A2</span>
+    <h2>Present Simple or Present Continuous?</h2>
+    <div class="rule">Use <b>Present Simple</b> for things that are usually true: habits, routines and facts. Use <b>Present Continuous</b> for things happening now or only for a short time.</div>
+    <table class="t"><tr><th></th><th>Present Simple</th><th>Present Continuous</th></tr>
+      <tr><td><b>When?</b></td><td>habits, routines, facts</td><td>now, these days, temporary situations, fixed future plans</td></tr>
+      <tr><td><b>+</b></td><td>I work<br>She work<b>s</b></td><td>I <b>am</b> work<b>ing</b><br>She <b>is</b> work<b>ing</b></td></tr>
+      <tr><td><b>−</b></td><td>I <b>don’t</b> work<br>She <b>doesn’t</b> work</td><td>I<b>’m not</b> working<br>She <b>isn’t</b> working</td></tr>
+      <tr><td><b>?</b></td><td><b>Do</b> you work?<br><b>Does</b> she work?</td><td><b>Are</b> you working?<br><b>Is</b> she working?</td></tr>
+      <tr><td><b>Time words</b></td><td>always, usually, often, sometimes, never, every day, on Mondays</td><td>now, right now, at the moment, today, this week, Look!, Listen!</td></tr></table>
+    <h4>Examples</h4>
+    <div class="ex">I usually <b>check</b> my phone in the morning.<em>A habit.</em></div>
+    <div class="ex">I<b>’m doing</b> a digital detox this week.<em>Only for a short time.</em></div>
+    <div class="ex">She <b>works</b> in the marketing department.<em>A permanent fact.</em></div>
+    <div class="ex">Please wait. She<b>’s talking</b> to a client at the moment.<em>Happening now.</em></div>
+    <div class="ex">We<b>’re meeting</b> at 9 o’clock tomorrow.<em>A fixed plan.</em></div>
+    <p><b>State verbs</b> (know, like, love, want, need, understand, believe) normally stay in the Present Simple, even when you mean now.</p>
+    <div class="vs"><div class="a"><span class="ok">✔</span> I <b>understand</b> you now.</div><div class="b"><span class="no">✘</span> I <b>am understanding</b> you now.</div></div>
+    <div class="vs"><div class="a"><span class="ok">✔</span> He <b>doesn’t like</b> coffee.</div><div class="b"><span class="no">✘</span> He <b>don’t likes</b> coffee.</div></div>
+    <div class="note blue"><b>Remember:</b> he / she / it takes <b>-s</b> in the Present Simple. The Present Continuous always needs <b>am / is / are</b> before the <b>-ing</b> verb.</div>
+    <p class="ru-tip">Обычно, всегда, каждый день: Present Simple. Прямо сейчас или временно: Present Continuous (<i>am / is / are</i> + глагол с <i>-ing</i>).</p>
+    <div class="quiz" data-topic="pres"></div>
+  </div>
 
   <div id="g-past" class="card gcard">
     <span class="pill">1</span><span class="pill o">Tenses</span>
@@ -566,6 +595,12 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 <!-- PRACTICE -->
 <section class="page" id="practice">
   <h1>Practice</h1>
+  <div class="card gap" id="mixTask">
+    <h3>Mixed vocabulary: fill in the blanks</h3>
+    <p>All 161 words and phrases from the Vocabulary tab, mixed into 16 rounds. Open a round, choose the missing words and check. Each word is used once.</p>
+    <p class="score" id="mTotal" aria-live="polite"></p>
+    <div id="mList"></div>
+  </div>
   <div class="card gap" id="gapTask">
     <h3>Reading: Study skills tips (A2)</h3>
     <p>1. Read the text on the British Council website. 2. Complete each sentence with a word from the box. Use each word once.</p>
@@ -806,6 +841,19 @@ const SPEAK=[
 ];
 
 const QUIZ=[
+ {t:"pres",q:"She ___ to work by bus every day.",o:["goes", "is going", "go"],a:0,f:"every day = routine. She takes -s: goes."},
+ {t:"pres",q:"Be quiet, please. The baby ___.",o:["is sleeping", "sleeps", "sleep"],a:0,f:"It is happening now: is + sleeping."},
+ {t:"pres",q:"I usually ___ coffee, but today I’m having tea.",o:["drink", "am drinking", "drinks"],a:0,f:"usually = habit: Present Simple."},
+ {t:"pres",q:"Look! It ___.",o:["is snowing", "snows", "snow"],a:0,f:"Look! shows it is happening now."},
+ {t:"pres",q:"___ your brother speak French?",o:["Does", "Is", "Do"],a:0,f:"A fact, he/she/it: Does + base verb."},
+ {t:"pres",q:"What ___ you doing at the moment?",o:["are", "do", "is"],a:0,f:"at the moment = Continuous: are you doing."},
+ {t:"pres",q:"He ___ meat. He is a vegetarian.",o:["doesn’t eat", "isn’t eating", "don’t eat"],a:0,f:"A permanent fact: doesn’t + base verb."},
+ {t:"pres",q:"Anna is on a course, so she ___ from home this week.",o:["is working", "works", "work"],a:0,f:"this week = temporary: Present Continuous."},
+ {t:"pres",q:"I ___ what you mean now.",o:["understand", "am understanding", "understands"],a:0,f:"understand is a state verb: Present Simple."},
+ {t:"pres",q:"We ___ our friends on Saturday. Everything is arranged.",o:["are meeting", "meet usually", "meets"],a:0,f:"A fixed future plan: Present Continuous."},
+ {t:"pres",q:"Rule check: “Water boils at 100 degrees.” Why Present Simple?",o:["It is a fact that is always true", "It is happening right now", "It is a temporary situation"],a:0,f:"Facts use the Present Simple."},
+ {t:"pres",q:"Rule check: “I’m reading a great book these days.” Why Present Continuous?",o:["It is temporary, around now", "It is a fact that is always true", "I do it every day for my whole life"],a:0,f:"Temporary actions around now use the Continuous, even if you are not reading this second."},
+ {t:"pres",q:"Rule check: which sentence is about a habit?",o:["He plays football on Sundays.", "He is playing football now.", "He is playing football tomorrow."],a:0,f:"on Sundays = a repeated habit."},
  {t:"past",q:"Yesterday I ___ to work early.",o:["went","go","goed"],a:0,f:"go is irregular: go → went."},
  {t:"past",q:"I ___ want to do anything else.",o:["didn’t","don’t","not"],a:0,f:"Past negative = didn’t + base verb."},
  {t:"past",q:"Where ___ you go last weekend?",o:["did","do","were"],a:0,f:"Past question = Did + subject + base verb."},
@@ -978,9 +1026,58 @@ $("#gList").addEventListener("change",()=>{$("#gScore").textContent=""});
 $("#gReset").onclick=renderGaps;
 renderGaps();
 
+/* ---------- GAP FILL: all vocabulary, mixed ---------- */
+const MIX=[
+[["“We should also think about the cost.” “That’s a ___. I forgot about the money.”", "good point"],["The company wants to ___ its new drink to young people.", "market"],["Writing in ___ looks like you are shouting.", "ALL CAPS"],["“Will you go out tonight?” “___ the weather.”", "It depends on"],["What is the ___ of the word “keen”?", "meaning"],["I must ___ that I ate the last piece of cake.", "confess"],["The office organised a ___ game to help colleagues work better together.", "team-building"],["Before we start, we need to ___, so everyone knows the start date and the deadline.", "define the timeline"],["The company chose a hotel as the ___ for its yearly meeting of 300 managers.", "conference venue"],["The website spreads ___ about health, and none of its facts are correct.", "misinformation"],["The time has changed, so I’ll send everyone an ___.", "updated meeting invite"]],
+[["“Shall we meet on Tuesday at ten?” “Yes, ___. I’m free then.”", "that works for me"],["Scientists will ___ the photo carefully to see if it is real.", "examine"],["I ___ couldn’t move my legs after the race. I’m not exaggerating!", "literally"],["All new staff have a ___ to learn how to use the system.", "training day"],["We had to ___ our flight because I was ill, so we didn’t go at all.", "cancel"],["Horror films are ___. I prefer comedies.", "not my cup of tea"],["It was snowing, so we swam in the ___ pool.", "indoor"],["Anna works in the marketing ___ of a big company.", "department"],["Annoying windows ___ on my screen every time I open that website.", "pop up"],["She adds every new expression to her ___ and revises it on Sundays.", "vocabulary list"]],
+[["These shoes ___ keep your feet dry: that is why they were made.", "are designed to"],["Dinner will be ready at seven. ___, have some fruit.", "In the meantime"],["Fake news is not a new ___; it existed long before the internet.", "phenomenon"],["Before we start, I want to ___ the rules. Who exactly does what?", "be clear on"],["We check every bag to ___ that all passengers are safe.", "ensure"],["Deleting all your apps in one day is a ___ step.", "drastic"],["I like small local cafés, ___ big chains.", "as opposed to"],["Tom is responsible for ___: he decides which day each task will happen.", "scheduling"],["The concert was the biggest ___ of the summer.", "event"],["His English ___ is so clear that I understand every sound.", "pronunciation"]],
+[["When I called the bank, I heard an ___: “All our operators are busy.”", "automated message"],["Don’t ___ by that email. You haven’t really won a million dollars.", "get fooled"],["You can ___ this rule to every regular verb.", "apply"],["If you find this tense difficult, do some ___ at home.", "extra practice"],["Teaching children is hard but very ___, because you can see them progress.", "rewarding"],["Thank you for a very ___ evening. We had a lovely time.", "enjoyable"],["You say the price is too high, and ___, but I still like the design.", "I agree with you on that point"],["The first ___ is research, and the second is design.", "project phase"],["Many cafés ___ free Wi-Fi to their customers.", "offer"],["___ last year, this winter is very warm.", "Compared to"]],
+[["Passengers ___ the weather, so there is no point in getting angry.", "have no control over"],["Did you ___ the parcel I sent you last week?", "receive"],["Let’s plan the first week now and ___ later.", "work out the rest"],["The sports centre has excellent ___, including two pools and a tennis court.", "facilities"],["The hotel has ___ with cameras, so your car will be safe.", "secure parking"],["A walk in the park? Sure, ___!", "I’m up for that"],["There’s no hurry. You can finish the course ___.", "at your own pace"],["We can’t agree, so let’s ___ and count the hands.", "take a vote"],["I want to ___ my speaking before my trip.", "improve"],["Always ___: who wrote this and where did it come from?", "check the source"]],
+[["A weekend by the lake is a nice ___.", "break from routine"],["We have ___ opinions in our class, and no two students think the same.", "a variety of"],["I don’t ___ his story. I think he invented it.", "believe"],["As a ___, I try to watch films in English every week.", "language learner"],["Tea, coffee and other ___ will be served during the break.", "refreshments"],["We don’t have every answer yet, so we will solve small problems ___.", "as we go along"],["The shop can’t ___ that your parcel will arrive before Friday.", "guarantee"],["The website has free ___ for people who learn without a teacher.", "self-study material"],["You know this subject better than me, so ___. We’ll do what you chose.", "let’s go with your decision"],["The lights are off, so ___ they’ve gone to bed.", "I guess"]],
+[["I’m doing a ___ this weekend: no phone, no laptop and no social media.", "digital detox"],["Please don’t ___ on this report. Nobody is going to read it.", "waste time"],["We stayed in a ___ little town with colourful houses and friendly people.", "charming"],["Many successful businesses ___ a simple hobby.", "grow out of"],["I’ve never done this before, so you start and ___.", "I’ll follow your lead"],["Our flat is ___, only two minutes from the shops and the metro.", "conveniently located"],["When you cross this road, ___ fast bicycles.", "watch out for"],["Try to ___ yourself on a quiet beach.", "imagine"],["Can I make a ___? Let’s try a different restaurant tonight.", "suggestion"],["My friends want to ___ for my thirtieth birthday.", "organise a party"]],
+[["Are you ___ this program, or do you need me to show you?", "familiar with"],["The team uses ___: they start quickly and change the plan after each step.", "an agile approach"],["Winning the first match gave the team the ___ to train harder.", "motivation"],["The museum is in the ___, near the main square.", "city centre"],["On holiday I like to ___ from the internet completely.", "disconnect"],["I prefer the ___ to the city: there are fields, fresh air and no noise.", "countryside"],["The picture is completely ___ to the story. It shows a different country and a different year.", "unrelated"],["Some children ___ the dark.", "are afraid of"],["Hi, Sam. ___ I want to ask you something quickly.", "Do you have a minute?"],["I preferred the blue design, but five people chose green, so I’ll ___.", "go with the majority"]],
+[["Follow the ___ on the box to put the table together.", "instructions"],["When people move to a new country, they need time to ___ to a different way of life.", "adapt"],["I’m busy on Monday. Can we ___ to another day?", "move the meeting"],["A weekend in a cabin without Wi-Fi was a total ___ from technology.", "switch-off"],["Be careful! It is easy to ___ when you are tired.", "make a mistake"],["If you ___ at the photo, you can see that one shadow is wrong.", "look closely"],["___ it was raining, we went for a walk.", "Even though"],["They spent the weekend in an old ___ with a huge garden, far from town.", "country house"],["Don’t think only about the exam result. Try to ___.", "enjoy the process"],["During the elections, voters can ___ messages from morning to night.", "be bombarded by"]],
+[["My working hours are ___: I can start at eight or at ten.", "flexible"],["A bright red poster in the window managed to ___.", "catch my attention"],["It’s raining heavily, so they decided to ___ the match until next week.", "postpone"],["I got a ___ on my phone saying that my friend had liked my photo.", "notification"],["The village is ___ mountains on all sides.", "surrounded by"],["Even experts ___ sometimes. Nobody is right all the time.", "get things wrong"],["Do a ___ to find where else this photo has appeared online.", "reverse image search"],["Don’t turn at the traffic lights. Just ___.", "drive straight on"],["My grandfather started painting at 70. ___!", "It’s never too late"],["I saw an ___ for a new phone before the video started.", "advertisement"]],
+[["From the window we could see green ___ going up and down into the distance.", "rolling hills"],["Please ___ to the safety video, because every detail is important.", "pay close attention"],["That sentence sounds rude, but in ___ it was clearly a joke between friends.", "context"],["Did you ___ that Kate has cut her hair?", "notice"],["The client asked for two more pages, which means ___ for the designers.", "additional work"],["Cars travel very fast on the ___ between the two cities.", "motorway"],["The bank sends a text ___ if someone tries to use my card.", "alert"],["Can we ___ the call from 3 p.m. to 1 p.m.? I have to leave early.", "bring forward"],["I need the ___ time: is it 6.00 or 6.07?", "precise"],["Some stories are written to ___ and make them angry.", "upset people"]],
+[["We stopped the car to enjoy the beautiful ___.", "scenery"],["After working for fourteen hours, I was completely ___.", "exhausted"],["The false story was created ___: someone wanted to damage a candidate.", "for political reasons"],["I answer clients all day, and the software update runs ___.", "in the background"],["He is my best friend, and I ___ him with all my secrets.", "trust"],["My phone is a big ___ when I’m trying to study.", "distraction"],["You will ___ a supermarket on your way, but don’t stop there.", "drive past"],["I can do any day next week. ___", "What would suit you?"],["In class we often do a ___ where four students solve a problem together.", "group activity"],["The children were so ___ about the trip that they talked about it all day.", "enthusiastic"]],
+[["Checking my messages as soon as I wake up is a bad ___.", "habit"],["The airport is a ___ from here, so leave half an hour before.", "30-minute drive"],["The first item on the ___ for today’s meeting is the budget.", "agenda"],["Leave the motorway here: ___ and go towards Brownsville.", "take exit 13A"],["I didn’t want to go, but she managed to ___ me.", "persuade"],["After work I need to ___ and stop thinking about my emails.", "switch off"],["___, please. I need to find my notes before we continue.", "Hold on a moment"],["Deaf people often ___ using sign language.", "communicate"],["Rumours ___ very quickly on social media.", "circulate"],["All the shops close on Sunday. The only ___ is the bakery.", "exception"]],
+[["Late at night my brain starts to ___, and I can’t think at all.", "shut down"],["At the corner, ___ and you’ll see the house on your right.", "turn left"],["The newspaper will ___ tomorrow morning about the new hospital.", "publish a story"],["A good presentation needs a lot of ___ the night before.", "preparation"],["Social media has such ___ some teenagers that they can’t stop scrolling.", "a grip on"],["The shop sells ___ products, from pencils to computers.", "a range of"],["Please ___ that the door is locked before you leave.", "make sure"],["This job is a great ___ to learn new skills.", "opportunity"],["He is very ___ to learn to drive, so he practises every weekend.", "keen"],["The theatre ___ 200 people, so 250 guests would be too many.", "takes up to"]],
+[["You’ve changed your hair! I didn’t ___ you at first.", "recognise"],["I always ___ during lectures so I don’t forget the main ideas.", "make notes"],["It’s rude to ___ someone while they are still speaking.", "interrupt"],["Don’t worry about that little spider. It’s completely ___.", "harmless"],["Can you ___ a good dentist near here?", "recommend"],["The train was late, so I played a game to ___.", "kill time"],["My train arrives at six. Can you ___ from the station in your car?", "pick me up"],["I really ___ seeing you in the summer.", "look forward to"],["The teacher wrote the new words on the ___ with a marker.", "whiteboard"],["A high temperature is often a ___ that you are ill.", "sign"]],
+[["Look up the spelling in a ___.", "dictionary"],["As ___, the pain slowly gets smaller.", "time goes by"],["Please reply to this email to ___ that you are coming.", "confirm"],["You’ve been very quiet, Maria. Would you like to ___ about the new logo?", "give your opinion"],["Guests can ___ the gym and the sauna at no extra cost.", "make use of"],["My holiday starts tomorrow. ___!", "I can’t wait"],["I read a ___ online before booking the hotel, and the writer gave it five stars.", "review"],["I forgot my keys again, and I was really ___ with myself.", "annoyed"],["My teacher showed me a useful ___ for remembering new words: draw a picture for each one.", "technique"],["The difference between the two colours is very ___. Most people can’t see it.", "subtle"]]];
+const mixScores={};
+function mixRound(i){
+  const r=MIX[i],box=$(`#mList [data-r="${i}"] .mbody`),bank=shuffle(r.map(g=>g[1]));
+  delete mixScores[i];
+  box.innerHTML=`<div class="bank">${bank.map(w=>`<span class="pill">${w}</span>`).join("")}</div><ol>${r.map((g,j)=>`<li>${g[0].split("___").map((t,k)=>k?`<select data-j="${j}" data-k="${k}" aria-label="Missing word, sentence ${j+1}"><option value="">choose…</option>${bank.map(w=>`<option>${w}</option>`).join("")}</select>${t}`:t).join("")}<span class="gfb"></span></li>`).join("")}</ol><div class="toolbar"><button class="btn pri" data-act="check">Check answers</button><button class="btn" data-act="reset">Start over</button><span class="score" aria-live="polite"></span></div>`;
+  mixTotal();
+}
+function mixTotal(){
+  const done=Object.keys(mixScores),right=done.reduce((n,i)=>n+mixScores[i],0),of=done.reduce((n,i)=>n+MIX[i].length,0);
+  done.length?$("#mTotal").textContent=`Total so far: ${right} / ${of} (${done.length} of ${MIX.length} rounds checked)`:$("#mTotal").textContent="";
+  MIX.forEach((r,i)=>{$(`#mList [data-r="${i}"] .mstate`).textContent=i in mixScores?`${mixScores[i]} / ${r.length}`:`${r.length} sentences`});
+}
+$("#mList").innerHTML=MIX.map((r,i)=>`<details class="mround" data-r="${i}"><summary><b>Round ${i+1}</b><span class="mstate"></span></summary><div class="mbody"></div></details>`).join("");
+MIX.forEach((_,i)=>mixRound(i));
+$("#mList").addEventListener("change",e=>{
+  const box=e.target.closest(".mround");if(!box)return;
+  const used=new Set([...box.querySelectorAll("select")].map(x=>x.value));
+  box.querySelectorAll(".bank .pill").forEach(p=>p.classList.toggle("used",used.has(p.textContent)));
+  box.querySelector(".toolbar .score").textContent="";
+});
+$("#mList").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const box=b.closest(".mround"),i=+box.dataset.r;
+  if(b.dataset.act==="reset"){mixRound(i);return}
+  const sel=[...box.querySelectorAll("select")],empty=new Set(sel.filter(x=>!x.value).map(x=>x.dataset.j)).size,out=box.querySelector(".toolbar .score");
+  if(empty){out.textContent=`Fill in all the gaps first (${empty} left).`;return}
+  let n=0;
+  box.querySelectorAll("li").forEach((li,j)=>{const a=MIX[i][j][1],xs=[...li.querySelectorAll("select")],ok=xs[0].value===a;if(ok)n++;xs.forEach(x=>{x.className=ok?"right":"wrong";x.disabled=true});li.querySelector(".gfb").textContent=ok?" ✔":` ✘ Correct answer: ${a}`});
+  out.textContent=`Score: ${n} / ${MIX[i].length}`;mixScores[i]=n;mixTotal();
+});
+
 /* ---------- GRAMMAR CHIPS ---------- */
 const GR=[
- ["Tenses",[[1,"g-past","Past Simple"],[8,"g-perf","Present Perfect"],[7,"g-pass","Passive"],[9,"g-rep","Reported speech"]]],
+ ["Tenses",[[16,"g-pres","Present Simple / Continuous"],[1,"g-past","Past Simple"],[8,"g-perf","Present Perfect"],[7,"g-pass","Passive"],[9,"g-rep","Reported speech"]]],
  ["Conditionals & modals",[[2,"g-cond","Second Conditional"],[11,"g-first","Zero & First"],[3,"g-would","Would"],[10,"g-mod","Must / should"]]],
  ["Sentence building",[[4,"g-link","Linking words"],[14,"g-rel","Relative clauses"],[5,"g-ing","-ing / to"],[6,"g-comp","Comparatives"],[15,"g-art","Articles"]]],
  ["Words that go together",[[12,"g-phr","Phrasal verbs"],[13,"g-prep","Prepositions"]]]
