@@ -140,6 +140,11 @@ table.t th{background:var(--brand-soft)}
 .mround .mstate{color:var(--muted);font-size:.9rem;white-space:nowrap}
 .mround .mbody{padding-bottom:12px}
 .gap .bank .pill.used{opacity:.4;text-decoration:line-through}
+.ptask{margin-top:22px}
+.gap input[type=text]{font:inherit;width:11em;max-width:100%;padding:3px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.gap input.right{background:var(--good-soft);border-color:var(--good);color:var(--good);font-weight:700}
+.gap input.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.ptask .ptext{line-height:2.4}
 /* test */
 .topt{display:inline-block;cursor:pointer}
 .topt input{position:absolute;opacity:0;pointer-events:none}
@@ -348,6 +353,7 @@ table.t th,table.t td{padding-left:5px;padding-right:5px;overflow-wrap:anywhere}
     <div class="note blue"><b>Remember:</b> he / she / it takes <b>-s</b> in the Present Simple. The Present Continuous always needs <b>am / is / are</b> before the <b>-ing</b> verb.</div>
     <p class="ru-tip">Обычно, всегда, каждый день: Present Simple. Прямо сейчас или временно: Present Continuous (<i>am / is / are</i> + глагол с <i>-ing</i>).</p>
     <div class="quiz" data-topic="pres"></div>
+    <div id="ptasks"></div>
   </div>
 
   <div id="g-past" class="card gcard">
@@ -1092,6 +1098,42 @@ $("#mList").addEventListener("click",e=>{
   let n=0;
   box.querySelectorAll("li").forEach((li,j)=>{const a=MIX[i][j][1],xs=[...li.querySelectorAll("select")],ok=xs[0].value===a;if(ok)n++;xs.forEach(x=>{x.className=ok?"right":"wrong";x.disabled=true});li.querySelector(".gfb").textContent=ok?" ✔":` ✘ Correct answer: ${a}`});
   out.textContent=`Score: ${n} / ${MIX[i].length}`;mixScores[i]=n;mixTotal();
+});
+
+/* ---------- TASKS: Present Simple / Continuous ---------- */
+// each gap: [verb hint, accepted answers (first one is shown), reason]
+const PTASKS=[
+ {title:"Task 1: put the verb in the correct form",intro:"Type the missing words. Think: is it always, or is it now?",list:true,parts:[
+  ["She ",["watch",["watches"],"every evening = a habit; she takes -es."]," TV every evening."],
+  ["Look! The children ",["play",["are playing"],"Look! = now."]," in the garden."],
+  ["I ",["not / like",["don’t like","do not like"],"like is a feeling verb: Present Simple."]," cold weather."],
+  ["At the moment, I ",["write",["am writing","’m writing"],"At the moment = now."]," an email."],
+  ["My father usually ",["start",["starts"],"usually = a habit; he takes -s."]," work at nine."],
+  ["",["you / study",["Do you study"],"A question about a habit: Do + you + verb."]," English every day?"],
+  ["Listen! Someone ",["sing",["is singing","’s singing"],"Listen! = now."],"."],
+  ["He ",["not / sleep",["isn’t sleeping","is not sleeping","’s not sleeping"],"now = Present Continuous."]," now. He has a book in his hands."],
+  ["We ",["go",["go"],"once a month = a habit."]," to the cinema once a month."],
+  ["What ",["you / do",["are you doing"],"right now = Present Continuous question."]," right now?"]]},
+ {title:"Task 2: complete the message",intro:"Dinara writes to a friend. Use the Present Simple or the Present Continuous.",list:false,parts:[
+  ["Hi Anna! I ",["write",["am writing","’m writing"],"This is happening now."]," to you from London. I ",["stay",["am staying","’m staying"],"Temporary: only two weeks."]," here for two weeks. Usually I ",["work",["work"],"Usually = a habit."]," in an office, but this week I ",["take",["am taking","’m taking"],"this week = temporary."]," an English course. My classes ",["start",["start"],"every day = routine; classes (they) take no -s."]," at nine every day. My teacher ",["speak",["speaks"],"A general fact; the teacher (one person) takes -s."]," very clearly. Right now I ",["sit",["am sitting","’m sitting"],"Right now."]," in a café and it ",["rain",["is raining","’s raining"],"Happening now."],". I ",["want",["want"],"want is a state verb: Present Simple."]," to see you soon!"]]}];
+const pNorm=v=>v.toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s+/g," ").trim();
+function renderPTask(i){
+  const t=PTASKS[i],box=$(`#ptasks [data-t="${i}"]`);let n=0;
+  const line=p=>p.map(x=>typeof x==="string"?x:`<span class="pgap"><input type="text" data-g="${n++}" size="14" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gap ${n}: ${x[0]}"> <i>(${x[0]})</i><span class="gfb"></span></span>`).join("");
+  box.innerHTML=`<h4>${t.title}</h4><p>${t.intro}</p>`+(t.list?`<ol>${t.parts.map(p=>`<li>${line(p)}</li>`).join("")}</ol>`:`<p class="ptext">${t.parts.map(line).join("")}</p>`)+`<div class="toolbar"><button class="btn pri" data-act="check">Check answers</button><button class="btn" data-act="reset">Start over</button><span class="score" aria-live="polite"></span></div>`;
+}
+$("#ptasks").innerHTML=PTASKS.map((_,i)=>`<div class="gap ptask" data-t="${i}"></div>`).join("");
+PTASKS.forEach((_,i)=>renderPTask(i));
+$("#ptasks").addEventListener("input",e=>{const b=e.target.closest(".ptask");if(b)b.querySelector(".toolbar .score").textContent=""});
+$("#ptasks").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const box=b.closest(".ptask"),i=+box.dataset.t;
+  if(b.dataset.act==="reset"){renderPTask(i);return}
+  const inputs=[...box.querySelectorAll("input")],out=box.querySelector(".toolbar .score"),empty=inputs.filter(x=>!x.value.trim()).length;
+  if(empty){out.textContent=`Fill in all the gaps first (${empty} left).`;return}
+  const gaps=PTASKS[i].parts.flat().filter(x=>typeof x!=="string");let n=0;
+  inputs.forEach((x,j)=>{const [,answers,why]=gaps[j],ok=answers.some(a=>pNorm(a)===pNorm(x.value));if(ok)n++;x.className=ok?"right":"wrong";x.disabled=true;x.parentNode.querySelector(".gfb").textContent=ok?" ✔":` ✘ ${answers[0]}. ${why}`});
+  out.textContent=`Score: ${n} / ${gaps.length}`;
 });
 
 /* ---------- GRAMMAR CHIPS ---------- */
