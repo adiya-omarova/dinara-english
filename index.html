@@ -902,7 +902,15 @@ const VOCAB=[
   ["Religion","религия"],
   ["Pagan","языческий"],
   ["Be the stuff of","быть материалом для (историй, легенд)"],
-  ["Cousin","двоюродный брат / сестра"]
+  ["Cousin","двоюродный брат / сестра"],
+  ["Male","мужского пола; мужской"],
+  ["Protect (from)","защищать (от)"],
+  ["Present (a gift)","подарок"],
+  ["Not given","в тексте об этом не сказано (задание «True / False / Not given»)"],
+  ["Refer to","относиться к, ссылаться на (о слове в тексте)"],
+  ["God","бог"],
+  ["Stone","камень; каменный"],
+  ["Tool","инструмент, орудие"]
  ]},
  {id:"oldfriend",title:"Meeting an old friend (B1)",group:"listening",wip:true,prep:6,url:"https://learnenglish.britishcouncil.org/free-resources/listening/b1/meeting-old-friend",icon:"",cls:"v",words:[
   ["It’s been ages","мы сто лет не виделись"],
@@ -926,7 +934,9 @@ const VOCAB=[
   ["A couple of years","пара лет"],
   ["Flat","квартира (брит.)"],
   ["Nothing new","ничего нового"],
-  ["I’m happy for you","я рад(а) за тебя"]
+  ["I’m happy for you","я рад(а) за тебя"],
+  ["Be married to","быть замужем за / женатым на"],
+  ["Over (= more than)","больше чем, свыше"]
  ]},
  {id:"answers",title:"Useful phrases from your answers",icon:"",cls:"o",words:[
   ["Pay close attention","уделять пристальное внимание"],
@@ -1082,8 +1092,8 @@ const VT={
  plan:"PNNNVPPNVANP",decide:"PPVPPPPPPPPP",fake:"PNPPVPVANVNP",check:"PPVAPNNVNP",signs:"NNNVPVPV",
  detox:"NVNNNNNPPPVLAAPVV",meeting:"PPVVPNNVVNVL",party:"NVPPNNPNVPPVP",
  venue:"NNNVNNANNPNNNPNPNAVAN",study:"NNPPPVNVNPNNNNNVNVNPP",answers:"PAVPAAPPLLPNAALPAAVAVNV",
- fairies:"NNVVNNVVANNAVVVVVVPPPPNNLNNNNAPN",
- oldfriend:"PVNAPVPVVNPAVNPAPPPNPP"
+ fairies:"NNVVNNVVANNAVVVVVVPPPPNNLNNNNAPNAVNPVNNN",
+ oldfriend:"PVNAPVPVVNPAVNPAPPPNPPPL"
 };
 const TYPES=[["V","Verbs and phrasal verbs"],["A","Adjectives"],["N","Nouns"],["P","Phrases and collocations"],["L","Adverbs and linking words"]];
 const ALLW=VOCAB.filter(t=>!t.wip).flatMap(t=>t.words.map((w,i)=>({t,w,key:t.id+i,ty:VT[t.id][i]})));
@@ -1136,8 +1146,8 @@ $("#fShuffle").onclick=()=>{deck.sort(()=>Math.random()-.5);fi=0;flip=false;show
 
 /* ---------- LIBRARY ---------- */
 const LIB=[
- {k:"listening",lvl:"B1",title:"Meeting an old friend",tag:"2 December · in progress",url:"https://learnenglish.britishcouncil.org/free-resources/listening/b1/meeting-old-friend",v:"oldfriend",note:"Two old friends meet by chance. Good for Past Simple in real speech. Preparation words: 6."},
- {k:"reading",lvl:"B1",title:"The legend of fairies",tag:"2 December · in progress",url:"https://learnenglish.britishcouncil.org/free-resources/reading/b1/legend-fairies",v:"fairies",note:"Where fairy stories come from, and the famous fairy photographs of 1917. Preparation words: 9."},
+ {k:"listening",lvl:"B1",title:"Meeting an old friend",tag:"2 December · in progress",url:"https://learnenglish.britishcouncil.org/free-resources/listening/b1/meeting-old-friend",v:"oldfriend",note:"Two old friends meet by chance. Good for Past Simple in real speech. Preparation words: 6. Words from Tasks 1 and 2 are included."},
+ {k:"reading",lvl:"B1",title:"The legend of fairies",tag:"2 December · in progress",url:"https://learnenglish.britishcouncil.org/free-resources/reading/b1/legend-fairies",v:"fairies",note:"Where fairy stories come from, and the famous fairy photographs of 1917. Preparation words: 9. Words from Tasks 1 and 2 are included."},
  {k:"reading",lvl:"A2",title:"Study skills tips",tag:"Class",url:"https://learnenglish.britishcouncil.org/free-resources/reading/a2/study-skills-tips",v:"study",note:"Tips for language learners. Has a missing-words task in Practice."},
  {k:"reading",lvl:"A2",title:"Choosing a conference venue",tag:"Class",url:"https://learnenglish.britishcouncil.org/free-resources/reading/a2/choosing-conference-venue",v:"venue",note:"Comparing two places for a training day."},
  {k:"listening",lvl:"A2",title:"An invitation to a party",tag:"Class",url:"https://learnenglish.britishcouncil.org/free-resources/listening/a2/invitation-party",v:"party",note:"A voice message with directions to a party."},
