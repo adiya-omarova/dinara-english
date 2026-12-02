@@ -145,6 +145,7 @@ table.t th{background:var(--brand-soft)}
 .gap input.right{background:var(--good-soft);border-color:var(--good);color:var(--good);font-weight:700}
 .gap input.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
 .ptask .ptext{line-height:2.4}
+.vsub{background:var(--brand-soft);color:var(--brand);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:6px 16px;border-top:1px solid var(--line)}
 .src{font-weight:500;color:var(--muted);font-size:.76rem;margin-left:6px}
 .libcard h3{margin:10px 0 6px}
 .libcard .pill{margin-right:6px}
@@ -337,6 +338,7 @@ table.t th,table.t td{padding-left:5px;padding-right:5px;overflow-wrap:anywhere}
     <button class="btn pri" id="flashBtn">Flashcards</button>
   </div>
   <div class="chips" id="vMode"></div>
+  <p class="date" id="vNote" style="margin:0 0 10px"></p>
   <div class="chips" id="vChips"></div>
   <div id="vList"></div>
   <div id="flashWrap" style="display:none">
@@ -868,45 +870,63 @@ const VOCAB=[
   ["Motivation","мотивация"],
   ["Enjoy the process","получать удовольствие от процесса"],
   ["It’s never too late","никогда не поздно"]]},
- {id:"fairies",title:"The legend of fairies (B1)",group:"reading",url:"https://learnenglish.britishcouncil.org/free-resources/reading/b1/legend-fairies",icon:"",cls:"b",words:[
-  ["Legend","легенда"],
+ {id:"fairies",title:"The legend of fairies (B1)",group:"reading",wip:true,prep:9,url:"https://learnenglish.britishcouncil.org/free-resources/reading/b1/legend-fairies",icon:"",cls:"b",words:[
   ["Origin","происхождение, истоки"],
-  ["Spirit","дух"],
-  ["Creature","существо"],
-  ["Tribe","племя"],
-  ["Magical","волшебный"],
+  ["Spirit","дух (часть живого существа, которую нельзя увидеть)"],
   ["Worship","поклоняться, почитать"],
+  ["Pray to","молиться (кому-то)"],
+  ["Tribe","племя"],
+  ["Weapon","оружие"],
   ["Invade","вторгаться, захватывать"],
+  ["Support (verb)","подкреплять, подтверждать, поддерживать"],
+  ["Fake","поддельный, фальшивый"],
+  ["Legend","легенда"],
+  ["Creature","существо"],
+  ["Magical","волшебный"],
   ["Escape","сбежать, спастись"],
   ["Hide (hid)","прятаться"],
   ["Steal (stole)","красть"],
   ["Replace","заменять"],
   ["Admit","признавать (вину, ошибку)"],
+  ["Attack","нападать"],
   ["Play tricks on","подшучивать над, обманывать"],
   ["Owe something to","быть обязанным чем-то кому-то"],
   ["Lose importance","терять значение"],
   ["Be willing to","быть готовым, не против"],
-  ["Fake","поддельный, фальшивый"],
   ["Explanation","объяснение"],
-  ["Expert","эксперт, специалист"]
+  ["Expert","эксперт, специалист"],
+  ["Typically","как правило, обычно"],
+  ["Wing","крыло"],
+  ["Iron","железо"],
+  ["Cave","пещера"],
+  ["Religion","религия"],
+  ["Pagan","языческий"],
+  ["Be the stuff of","быть материалом для (историй, легенд)"],
+  ["Cousin","двоюродный брат / сестра"]
  ]},
- {id:"oldfriend",title:"Meeting an old friend (B1)",group:"listening",url:"https://learnenglish.britishcouncil.org/free-resources/listening/b1/meeting-old-friend",icon:"",cls:"v",words:[
+ {id:"oldfriend",title:"Meeting an old friend (B1)",group:"listening",wip:true,prep:6,url:"https://learnenglish.britishcouncil.org/free-resources/listening/b1/meeting-old-friend",icon:"",cls:"v",words:[
   ["It’s been ages","мы сто лет не виделись"],
+  ["Work out","получиться, сложиться (It didn’t work out)"],
+  ["A dream job","работа мечты"],
+  ["Crazy expensive","безумно дорогой (crazy = very)"],
+  ["How time flies","как время летит"],
+  ["Come round","зайти в гости"],
   ["Well, well…","надо же! (удивление при встрече)"],
   ["Move to","переехать в"],
-  ["Work out","получиться, сложиться"],
   ["Come back","вернуться"],
   ["Rent","арендная плата"],
-  ["Crazy expensive","безумно дорогой"],
   ["I’m sorry to hear that","мне жаль это слышать"],
   ["Predictable","предсказуемый"],
   ["Celebrate","отмечать, праздновать"],
   ["Anniversary","годовщина"],
   ["No way!","не может быть!"],
   ["Amazed","поражённый, изумлённый"],
-  ["How time flies","как время летит"],
-  ["Come round","зайти в гости"],
-  ["Swap numbers","обменяться номерами"]
+  ["Swap numbers","обменяться номерами"],
+  ["How have you been?","как у тебя дела? (когда давно не виделись)"],
+  ["A couple of years","пара лет"],
+  ["Flat","квартира (брит.)"],
+  ["Nothing new","ничего нового"],
+  ["I’m happy for you","я рад(а) за тебя"]
  ]},
  {id:"answers",title:"Useful phrases from your answers",icon:"",cls:"o",words:[
   ["Pay close attention","уделять пристальное внимание"],
@@ -1056,22 +1076,24 @@ $("#closeAll").onclick=()=>$$(".qa").forEach(d=>d.open=false);
 renderSpeak();
 
 /* ---------- VOCAB ---------- */
-let vTheme="all", vMode="type", known=store.get("known",{});
+let vTheme="all", vMode=VOCAB.some(t=>t.wip)?"source":"type", known=store.get("known",{});
 const VGROUPS=[["listening","Listening"],["reading","Reading"],["lesson","Lesson topics"]];
 const VT={
  plan:"PNNNVPPNVANP",decide:"PPVPPPPPPPPP",fake:"PNPPVPVANVNP",check:"PPVAPNNVNP",signs:"NNNVPVPV",
  detox:"NVNNNNNPPPVLAAPVV",meeting:"PPVVPNNVVNVL",party:"NVPPNNPNVPPVP",
  venue:"NNNVNNANNPNNNPNPNAVAN",study:"NNPPPVNVNPNNNNNVNVNPP",answers:"PAVPAAPPLLPNAALPAAVAVNV",
- fairies:"NNNNNAVVVVVVVPPPPANN",
- oldfriend:"PPVVVNAPAVNPAPVP"
+ fairies:"NNVVNNVVANNAVVVVVVPPPPNNLNNNNAPN",
+ oldfriend:"PVNAPVPVVNPAVNPAPPPNPP"
 };
 const TYPES=[["V","Verbs and phrasal verbs"],["A","Adjectives"],["N","Nouns"],["P","Phrases and collocations"],["L","Adverbs and linking words"]];
-const ALLW=VOCAB.flatMap(t=>t.words.map((w,i)=>({t,w,key:t.id+i,ty:VT[t.id][i]})));
+const ALLW=VOCAB.filter(t=>!t.wip).flatMap(t=>t.words.map((w,i)=>({t,w,key:t.id+i,ty:VT[t.id][i]})));
 function vrow(w,key,tag){return `<label class="vrow ${known[key]?"known":""}"><input type="checkbox" data-k="${key}" ${known[key]?"checked":""}><span class="en">${w[0]}${tag?` <small class="src">${tag}</small>`:""}</span><span class="ru">${w[1]}</span></label>`}
 
 function renderVocab(){
   const q=$("#vsearch").value.trim().toLowerCase(), hit=w=>!q||(w[0]+" "+w[1]).toLowerCase().includes(q);
+  const wipN=VOCAB.filter(t=>t.wip).length;
   $("#vMode").innerHTML=[["type","By word type"],["source","By listening / reading"]].map(([m,n])=>`<button class="chip ${vMode===m?"on":""}" data-m="${m}">${n}</button>`).join("");
+  $("#vNote").textContent=wipN?"New listening and reading words stay under their own names until we finish them. After that they move into the word-type lists.":"";
   const chip=t=>`<button class="chip ${vTheme===t.id?"on":""}" data-t="${t.id}">${t.title}</button>`;
   if(vMode==="type"){
     $("#vChips").innerHTML=chip({id:"all",title:"All"})+TYPES.map(([c,n])=>chip({id:c,title:`${n} (${ALLW.filter(x=>x.ty===c).length})`})).join("");
@@ -1088,7 +1110,7 @@ function renderVocab(){
     if(!rows.length)return "";
     const k=t.words.filter((_,i)=>known[t.id+i]).length;
     return `<div class="vtheme" id="th-${t.id}"><div class="vhead"><h3>${t.title}</h3><span class="vcount">${k} / ${t.words.length} known</span>${t.url?`<a class="vlink" href="${t.url}" target="_blank" rel="noopener">Open the ${g==="listening"?"listening":"reading"}</a>`:""}</div>
-    <div class="vlist">${rows.map(({w,key})=>vrow(w,key)).join("")}</div></div>`;
+    <div class="vlist">${rows.map(({w,key},j)=>{const i=+key.slice(t.id.length),h=!t.prep?"":i<t.prep?(j===0||+rows[j-1].key.slice(t.id.length)>=t.prep?"From the preparation task":""):(j===0||+rows[j-1].key.slice(t.id.length)<t.prep?(g==="listening"?"From the transcript":"From the text"):"");return (h?`<div class="vsub">${h}</div>`:"")+vrow(w,key)}).join("")}</div></div>`;
   }).join("");return body?`<h2 class="vgroup">${name}</h2>${body}`:""}).join("")||`<p class="lead">No words found.</p>`;
 }
 $("#vMode").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){vMode=c.dataset.m;vTheme="all";renderVocab()}});
@@ -1114,8 +1136,8 @@ $("#fShuffle").onclick=()=>{deck.sort(()=>Math.random()-.5);fi=0;flip=false;show
 
 /* ---------- LIBRARY ---------- */
 const LIB=[
- {k:"listening",lvl:"B1",title:"Meeting an old friend",tag:"2 December",url:"https://learnenglish.britishcouncil.org/free-resources/listening/b1/meeting-old-friend",v:"oldfriend",note:"Two old friends meet by chance. Good for Past Simple in real speech."},
- {k:"reading",lvl:"B1",title:"The legend of fairies",tag:"2 December",url:"https://learnenglish.britishcouncil.org/free-resources/reading/b1/legend-fairies",v:"fairies",note:"Where fairy stories come from, and the famous fairy photographs of 1917."},
+ {k:"listening",lvl:"B1",title:"Meeting an old friend",tag:"2 December · in progress",url:"https://learnenglish.britishcouncil.org/free-resources/listening/b1/meeting-old-friend",v:"oldfriend",note:"Two old friends meet by chance. Good for Past Simple in real speech. Preparation words: 6."},
+ {k:"reading",lvl:"B1",title:"The legend of fairies",tag:"2 December · in progress",url:"https://learnenglish.britishcouncil.org/free-resources/reading/b1/legend-fairies",v:"fairies",note:"Where fairy stories come from, and the famous fairy photographs of 1917. Preparation words: 9."},
  {k:"reading",lvl:"A2",title:"Study skills tips",tag:"Class",url:"https://learnenglish.britishcouncil.org/free-resources/reading/a2/study-skills-tips",v:"study",note:"Tips for language learners. Has a missing-words task in Practice."},
  {k:"reading",lvl:"A2",title:"Choosing a conference venue",tag:"Class",url:"https://learnenglish.britishcouncil.org/free-resources/reading/a2/choosing-conference-venue",v:"venue",note:"Comparing two places for a training day."},
  {k:"listening",lvl:"A2",title:"An invitation to a party",tag:"Class",url:"https://learnenglish.britishcouncil.org/free-resources/listening/a2/invitation-party",v:"party",note:"A voice message with directions to a party."},
