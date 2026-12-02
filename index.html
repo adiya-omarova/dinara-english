@@ -145,6 +145,10 @@ table.t th{background:var(--brand-soft)}
 .gap input.right{background:var(--good-soft);border-color:var(--good);color:var(--good);font-weight:700}
 .gap input.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
 .ptask .ptext{line-height:2.4}
+.src{font-weight:500;color:var(--muted);font-size:.76rem;margin-left:6px}
+.libcard h3{margin:10px 0 6px}
+.libcard .pill{margin-right:6px}
+.libcard p{color:var(--muted)}
 /* test */
 .topt{display:inline-block;cursor:pointer}
 .topt input{position:absolute;opacity:0;pointer-events:none}
@@ -215,6 +219,7 @@ table.t th,table.t td{padding-left:5px;padding-right:5px;overflow-wrap:anywhere}
     <button data-p="lessons">Lessons</button>
     <button data-p="speaking">Speaking</button>
     <button data-p="vocab">Vocabulary</button>
+    <button data-p="library">Listening &amp; Reading</button>
     <button data-p="grammar">Grammar</button>
     <button data-p="practice">Practice</button>
     <button data-p="test">Level test</button>
@@ -233,7 +238,7 @@ table.t th,table.t td{padding-left:5px;padding-right:5px;overflow-wrap:anywhere}
   <div class="grid g2">
     <div class="card link" data-go="lessons"><h3>Lessons</h3><p>Lesson notes by date: weekend chat and listening follow-up.</p></div>
     <div class="card link" data-go="speaking"><h3>Speaking</h3><p>8 questions with model answers, grouped in 3 themes. Cover the answer, speak, then check.</p></div>
-    <div class="card link" data-go="vocab"><h3>Vocabulary</h3><p>11 themes with Russian translations, search, hide-translation mode and flashcards.</p></div>
+    <div class="card link" data-go="vocab"><h3>Vocabulary</h3><p>Words sorted by type (verbs, adjectives, nouns, phrases), with Russian translations, search, hide-translation mode and flashcards.</p></div>
     <div class="card link" data-go="grammar"><h3>Grammar</h3><p>16 topics in 4 groups, explained super simply, using sentences from your own answers.</p></div>
     <div class="card link" data-go="practice"><h3>Practice</h3><p>Quick quizzes: choose the right answer and see your score.</p></div>
     <div class="card"><h3>How to study</h3>
@@ -246,7 +251,34 @@ table.t th,table.t td{padding-left:5px;padding-right:5px;overflow-wrap:anywhere}
 <!-- LESSONS -->
 <section class="page" id="lessons">
   <h1>Lessons</h1>
-  <p class="lead">Lesson notes in order of date.</p>
+  <p class="lead">Lesson notes, newest first.</p>
+
+  <div class="card" style="margin-top:18px">
+    <span class="pill o">2 December</span><span class="pill b">60 minutes</span>
+    <h2 style="margin-top:8px">Past Simple, a listening and a reading</h2>
+    <p><b>Goal today:</b> tell a short story in the past, and understand the details in a listening and a reading.</p>
+    <table class="t"><tr><th>Time</th><th>Part</th><th>What to do</th></tr>
+      <tr><td>0–5</td><td>Warm-up</td><td>“What did you do yesterday? And last weekend?” Answer in full sentences.</td></tr>
+      <tr><td>5–20</td><td>Past Simple</td><td>Read the rule in <a href="#grammar" data-go="grammar">Grammar</a>, say the irregular verbs aloud, then do Task 1.</td></tr>
+      <tr><td>20–35</td><td>Listening</td><td><a href="#library" data-go="library">Meeting an old friend</a> (B1). Listen three times: main idea, details, then with the transcript. Underline the past verbs.</td></tr>
+      <tr><td>35–50</td><td>Reading</td><td><a href="#library" data-go="library">The legend of fairies</a> (B1). Read the questions first, then the text. Then Task 3 and the discussion.</td></tr>
+      <tr><td>50–58</td><td>Speaking</td><td>Tell a story: “The last time I met someone after a long time…” Five sentences, Past Simple.</td></tr>
+      <tr><td>58–60</td><td>Wrap-up</td><td>Tick the new words you know in <a href="#vocab" data-go="vocab">Vocabulary</a>.</td></tr></table>
+    <details class="card qa"><summary><span class="n">1</span><span>Listening questions: Meeting an old friend</span></summary><div class="ans">
+      <ol class="tidy"><li>How long is it since they last met? <em>At least fifteen years.</em></li>
+      <li>Why did Selina come back from London? <em>It didn’t work out: the job was not a dream and London was too expensive.</em></li>
+      <li>How long has she been back? <em>Almost five months.</em></li>
+      <li>What is Patrick’s family news? <em>He is married, with two children (5 and 8). They have just celebrated their tenth anniversary.</em></li>
+      <li>What does Patrick invite Selina to do? <em>Come round to the house one day.</em></li></ol></div></details>
+    <details class="card qa"><summary><span class="n">2</span><span>Reading questions: The legend of fairies</span></summary><div class="ans">
+      <ol class="tidy"><li>What do fairies look like in modern stories? <em>Small, pretty, magical, with wings; usually friendly.</em></li>
+      <li>Where do the earliest fairy-like creatures come from? <em>The Greek idea that trees and rivers had spirits (dryads and nymphs).</em></li>
+      <li>Why were fairies afraid of iron, according to one explanation? <em>They may have been real people hiding from tribes with metal weapons.</em></li>
+      <li>Who believed the 1917 photos were real? <em>Arthur Conan Doyle.</em></li>
+      <li>When did the girls say the photos were fake? <em>In 1983.</em></li></ol></div></details>
+    <div class="note green"><b>Homework:</b> Task 2 “My weekend” in Grammar, then write five true sentences about your last holiday in the Past Simple. Listen to “Meeting an old friend” once more and write down 5 new words.</div>
+  </div>
+
 
   <div class="card" style="margin-top:18px">
     <span class="pill o">16 November</span>
@@ -287,15 +319,24 @@ table.t th,table.t td{padding-left:5px;padding-right:5px;overflow-wrap:anywhere}
   <div id="spkList"></div>
 </section>
 
+<!-- LIBRARY -->
+<section class="page" id="library">
+  <h1>Listening &amp; Reading</h1>
+  <p class="lead">Every listening and reading we have used, in one place. Open the original on the British Council website, or jump to the words from it.</p>
+  <div class="chips" id="libChips"></div>
+  <div class="grid g2" id="libList"></div>
+</section>
+
 <!-- VOCAB -->
 <section class="page" id="vocab">
   <h1>Vocabulary</h1>
-  <p class="lead">11 themes, every word with its Russian translation. Tick ✔ the words you already know; your progress is saved on this device.</p>
+  <p class="lead">Every word with its Russian translation, sorted by word type: verbs, adjectives, nouns and phrases. Want to see the words from one listening or reading? Switch to “By listening / reading”. Tick ✔ the words you already know; your progress is saved on this device.</p>
   <div class="toolbar" id="vTools">
     <input type="search" id="vsearch" placeholder="Search English or Russian…">
     <button class="btn" id="hideRu">Hide Russian</button>
     <button class="btn pri" id="flashBtn">Flashcards</button>
   </div>
+  <div class="chips" id="vMode"></div>
   <div class="chips" id="vChips"></div>
   <div id="vList"></div>
   <div id="flashWrap" style="display:none">
@@ -372,6 +413,15 @@ table.t th,table.t td{padding-left:5px;padding-right:5px;overflow-wrap:anywhere}
     <div class="note blue"><b>Remember:</b> after <b>did / didn’t</b> the verb goes back to the base form. Only ONE verb shows the past.</div>
     <p class="ru-tip">В вопросе и отрицании past уже «живёт» в did — глагол остаётся простым: <i>Did you go?</i></p>
     <div class="quiz" data-topic="past"></div>
+    <div class="note blue"><b>Spelling of -ed:</b> stop → stopp<b>ed</b> (short vowel + one consonant), study → stud<b>ied</b> (consonant + y), like → like<b>d</b> (already ends in e).</div>
+    <table class="t"><tr><th>Irregular</th><th>Past</th><th>Irregular</th><th>Past</th></tr>
+      <tr><td>buy</td><td>bought</td><td>meet</td><td>met</td></tr>
+      <tr><td>come</td><td>came</td><td>send</td><td>sent</td></tr>
+      <tr><td>feel</td><td>felt</td><td>take</td><td>took</td></tr>
+      <tr><td>have</td><td>had</td><td>think</td><td>thought</td></tr>
+      <tr><td>hide</td><td>hid</td><td>wake up</td><td>woke up</td></tr>
+      <tr><td>steal</td><td>stole</td><td>write</td><td>wrote</td></tr></table>
+    <div id="pasttasks"></div>
   </div>
 
   <div id="g-cond" class="card gcard">
@@ -668,6 +718,7 @@ table.t th,table.t td{padding-left:5px;padding-right:5px;overflow-wrap:anywhere}
 
 <script>
 /* ---------- DATA ---------- */
+const BC_L="https://learnenglish.britishcouncil.org/free-resources/listening/";
 const VOCAB=[
  {id:"plan",title:"Project planning",icon:"",cls:"",words:[
   ["Define the timeline","определить сроки и график проекта"],
@@ -817,6 +868,46 @@ const VOCAB=[
   ["Motivation","мотивация"],
   ["Enjoy the process","получать удовольствие от процесса"],
   ["It’s never too late","никогда не поздно"]]},
+ {id:"fairies",title:"The legend of fairies (B1)",group:"reading",url:"https://learnenglish.britishcouncil.org/free-resources/reading/b1/legend-fairies",icon:"",cls:"b",words:[
+  ["Legend","легенда"],
+  ["Origin","происхождение, истоки"],
+  ["Spirit","дух"],
+  ["Creature","существо"],
+  ["Tribe","племя"],
+  ["Magical","волшебный"],
+  ["Worship","поклоняться, почитать"],
+  ["Invade","вторгаться, захватывать"],
+  ["Escape","сбежать, спастись"],
+  ["Hide (hid)","прятаться"],
+  ["Steal (stole)","красть"],
+  ["Replace","заменять"],
+  ["Admit","признавать (вину, ошибку)"],
+  ["Play tricks on","подшучивать над, обманывать"],
+  ["Owe something to","быть обязанным чем-то кому-то"],
+  ["Lose importance","терять значение"],
+  ["Be willing to","быть готовым, не против"],
+  ["Fake","поддельный, фальшивый"],
+  ["Explanation","объяснение"],
+  ["Expert","эксперт, специалист"]
+ ]},
+ {id:"oldfriend",title:"Meeting an old friend (B1)",group:"listening",url:"https://learnenglish.britishcouncil.org/free-resources/listening/b1/meeting-old-friend",icon:"",cls:"v",words:[
+  ["It’s been ages","мы сто лет не виделись"],
+  ["Well, well…","надо же! (удивление при встрече)"],
+  ["Move to","переехать в"],
+  ["Work out","получиться, сложиться"],
+  ["Come back","вернуться"],
+  ["Rent","арендная плата"],
+  ["Crazy expensive","безумно дорогой"],
+  ["I’m sorry to hear that","мне жаль это слышать"],
+  ["Predictable","предсказуемый"],
+  ["Celebrate","отмечать, праздновать"],
+  ["Anniversary","годовщина"],
+  ["No way!","не может быть!"],
+  ["Amazed","поражённый, изумлённый"],
+  ["How time flies","как время летит"],
+  ["Come round","зайти в гости"],
+  ["Swap numbers","обменяться номерами"]
+ ]},
  {id:"answers",title:"Useful phrases from your answers",icon:"",cls:"o",words:[
   ["Pay close attention","уделять пристальное внимание"],
   ["Exhausted","измотанный, совершенно без сил"],
@@ -965,39 +1056,87 @@ $("#closeAll").onclick=()=>$$(".qa").forEach(d=>d.open=false);
 renderSpeak();
 
 /* ---------- VOCAB ---------- */
-let vTheme="all", known=store.get("known",{});
+let vTheme="all", vMode="type", known=store.get("known",{});
 const VGROUPS=[["listening","Listening"],["reading","Reading"],["lesson","Lesson topics"]];
+const VT={
+ plan:"PNNNVPPNVANP",decide:"PPVPPPPPPPPP",fake:"PNPPVPVANVNP",check:"PPVAPNNVNP",signs:"NNNVPVPV",
+ detox:"NVNNNNNPPPVLAAPVV",meeting:"PPVVPNNVVNVL",party:"NVPPNNPNVPPVP",
+ venue:"NNNVNNANNPNNNPNPNAVAN",study:"NNPPPVNVNPNNNNNVNVNPP",answers:"PAVPAAPPLLPNAALPAAVAVNV",
+ fairies:"NNNNNAVVVVVVVPPPPANN",
+ oldfriend:"PPVVVNAPAVNPAPVP"
+};
+const TYPES=[["V","Verbs and phrasal verbs"],["A","Adjectives"],["N","Nouns"],["P","Phrases and collocations"],["L","Adverbs and linking words"]];
+const ALLW=VOCAB.flatMap(t=>t.words.map((w,i)=>({t,w,key:t.id+i,ty:VT[t.id][i]})));
+function vrow(w,key,tag){return `<label class="vrow ${known[key]?"known":""}"><input type="checkbox" data-k="${key}" ${known[key]?"checked":""}><span class="en">${w[0]}${tag?` <small class="src">${tag}</small>`:""}</span><span class="ru">${w[1]}</span></label>`}
+
 function renderVocab(){
-  const q=$("#vsearch").value.trim().toLowerCase();
+  const q=$("#vsearch").value.trim().toLowerCase(), hit=w=>!q||(w[0]+" "+w[1]).toLowerCase().includes(q);
+  $("#vMode").innerHTML=[["type","By word type"],["source","By listening / reading"]].map(([m,n])=>`<button class="chip ${vMode===m?"on":""}" data-m="${m}">${n}</button>`).join("");
   const chip=t=>`<button class="chip ${vTheme===t.id?"on":""}" data-t="${t.id}">${t.title}</button>`;
+  if(vMode==="type"){
+    $("#vChips").innerHTML=chip({id:"all",title:"All"})+TYPES.map(([c,n])=>chip({id:c,title:`${n} (${ALLW.filter(x=>x.ty===c).length})`})).join("");
+    $("#vList").innerHTML=TYPES.filter(([c])=>vTheme==="all"||vTheme===c).map(([c,n])=>{
+      const rows=ALLW.filter(x=>x.ty===c&&hit(x.w)).sort((a,b)=>a.w[0].localeCompare(b.w[0],"en",{sensitivity:"base"}));
+      if(!rows.length)return "";
+      const k=rows.filter(x=>known[x.key]).length;
+      return `<div class="vtheme" id="ty-${c}"><div class="vhead"><h3>${n}</h3><span class="vcount">${k} / ${rows.length} known</span></div><div class="vlist">${rows.map(x=>vrow(x.w,x.key,x.t.title)).join("")}</div></div>`}).join("")||`<p class="lead">No words found.</p>`;
+    return;
+  }
   $("#vChips").innerHTML=chip({id:"all",title:"All"})+VGROUPS.map(([g,name])=>`<div class="cgroup">${name}</div>`+VOCAB.filter(t=>(t.group||"lesson")===g).map(chip).join("")).join("");
   $("#vList").innerHTML=VGROUPS.map(([g,name])=>{const body=VOCAB.filter(t=>(t.group||"lesson")===g&&(vTheme==="all"||vTheme===t.id)).map(t=>{
-    const rows=t.words.map((w,i)=>({w,key:t.id+i})).filter(({w})=>!q||(w[0]+" "+w[1]).toLowerCase().includes(q));
+    const rows=t.words.map((w,i)=>({w,key:t.id+i})).filter(({w})=>hit(w));
     if(!rows.length)return "";
     const k=t.words.filter((_,i)=>known[t.id+i]).length;
-    return `<div class="vtheme" id="th-${t.id}"><div class="vhead"><h3>${t.title}</h3><span class="vcount">${k} / ${t.words.length} known</span>${t.url?`<a class="vlink" href="${t.url}" target="_blank" rel="noopener">${g==="listening"?"Open the listening":g==="reading"&&t.url.includes("fake-news")?"Open: How to spot fake news":"Open the reading"}</a>`:""}</div>
-    <div class="vlist">${rows.map(({w,key})=>`<label class="vrow ${known[key]?"known":""}"><input type="checkbox" data-k="${key}" ${known[key]?"checked":""}><span class="en">${w[0]}</span><span class="ru">${w[1]}</span></label>`).join("")}</div></div>`;
+    return `<div class="vtheme" id="th-${t.id}"><div class="vhead"><h3>${t.title}</h3><span class="vcount">${k} / ${t.words.length} known</span>${t.url?`<a class="vlink" href="${t.url}" target="_blank" rel="noopener">Open the ${g==="listening"?"listening":"reading"}</a>`:""}</div>
+    <div class="vlist">${rows.map(({w,key})=>vrow(w,key)).join("")}</div></div>`;
   }).join("");return body?`<h2 class="vgroup">${name}</h2>${body}`:""}).join("")||`<p class="lead">No words found.</p>`;
 }
+$("#vMode").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){vMode=c.dataset.m;vTheme="all";renderVocab()}});
 $("#vChips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){vTheme=c.dataset.t;renderVocab()}});
 $("#vsearch").addEventListener("input",renderVocab);
 $("#vList").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;known[k]=e.target.checked;if(!e.target.checked)delete known[k];store.set("known",known);renderVocab()});
 $("#vList").addEventListener("click",e=>{const r=e.target.closest(".ru");if(r&&$("#vList").classList.contains("hide-ru")){e.preventDefault();r.classList.toggle("show")}});
 $("#hideRu").onclick=function(){const h=$("#vList").classList.toggle("hide-ru");this.classList.toggle("on",h);this.textContent=h?"Show Russian":"Hide Russian"};
-document.addEventListener("click",e=>{const c=e.target.closest("[data-theme]");if(c){vTheme=c.dataset.theme;renderVocab()}});
+document.addEventListener("click",e=>{const c=e.target.closest("[data-theme]");if(c){vMode="source";vTheme=c.dataset.theme;renderVocab()}});
 renderVocab();
 
 /* flashcards */
 let deck=[],fi=0,flip=false;
-function buildDeck(){deck=[];VOCAB.filter(t=>vTheme==="all"||vTheme===t.id).forEach(t=>t.words.forEach(w=>deck.push({t:t.title,en:w[0],ru:w[1]})));fi=0;flip=false}
+function buildDeck(){deck=ALLW.filter(x=>vTheme==="all"||(vMode==="type"?x.ty===vTheme:x.t.id===vTheme)).map(x=>({t:x.t.title,en:x.w[0],ru:x.w[1]}));fi=0;flip=false}
 function showCard(){const d=deck[fi];$("#fMeta").textContent=`${fi+1} / ${deck.length} · ${d.t}`;
   $("#fCard").innerHTML=flip?`<div><small>RUSSIAN</small><span class="back">${d.ru}</span></div>`:`<div><small>ENGLISH · tap to flip</small>${d.en}</div>`}
-$("#flashBtn").onclick=()=>{buildDeck();$("#vList").style.display="none";$("#vChips").style.display="none";$("#vTools").style.display="none";$("#flashWrap").style.display="block";showCard()};
-$("#fClose").onclick=()=>{$("#flashWrap").style.display="none";$("#vList").style.display="";$("#vChips").style.display="";$("#vTools").style.display=""};
+$("#flashBtn").onclick=()=>{buildDeck();$("#vList").style.display="none";$("#vChips").style.display="none";$("#vMode").style.display="none";$("#vTools").style.display="none";$("#flashWrap").style.display="block";showCard()};
+$("#fClose").onclick=()=>{$("#flashWrap").style.display="none";$("#vList").style.display="";$("#vChips").style.display="";$("#vMode").style.display="";$("#vTools").style.display=""};
 $("#fCard").onclick=()=>{flip=!flip;showCard()};
 $("#fNext").onclick=()=>{fi=(fi+1)%deck.length;flip=false;showCard()};
 $("#fPrev").onclick=()=>{fi=(fi-1+deck.length)%deck.length;flip=false;showCard()};
 $("#fShuffle").onclick=()=>{deck.sort(()=>Math.random()-.5);fi=0;flip=false;showCard()};
+
+/* ---------- LIBRARY ---------- */
+const LIB=[
+ {k:"listening",lvl:"B1",title:"Meeting an old friend",tag:"2 December",url:"https://learnenglish.britishcouncil.org/free-resources/listening/b1/meeting-old-friend",v:"oldfriend",note:"Two old friends meet by chance. Good for Past Simple in real speech."},
+ {k:"reading",lvl:"B1",title:"The legend of fairies",tag:"2 December",url:"https://learnenglish.britishcouncil.org/free-resources/reading/b1/legend-fairies",v:"fairies",note:"Where fairy stories come from, and the famous fairy photographs of 1917."},
+ {k:"reading",lvl:"A2",title:"Study skills tips",tag:"Class",url:"https://learnenglish.britishcouncil.org/free-resources/reading/a2/study-skills-tips",v:"study",note:"Tips for language learners. Has a missing-words task in Practice."},
+ {k:"reading",lvl:"A2",title:"Choosing a conference venue",tag:"Class",url:"https://learnenglish.britishcouncil.org/free-resources/reading/a2/choosing-conference-venue",v:"venue",note:"Comparing two places for a training day."},
+ {k:"listening",lvl:"A2",title:"An invitation to a party",tag:"Class",url:"https://learnenglish.britishcouncil.org/free-resources/listening/a2/invitation-party",v:"party",note:"A voice message with directions to a party."},
+ {k:"listening",lvl:"A2",title:"Changing a meeting time",tag:"Class",url:"https://learnenglish.britishcouncil.org/free-resources/listening/a2/changing-meeting-time",v:"meeting",note:"Two colleagues move a meeting."},
+ {k:"listening",lvl:"B2",title:"A digital detox",tag:"Class",url:"https://learnenglish.britishcouncil.org/free-resources/listening/b2/digital-detox-podcast",v:"detox",note:"A podcast about switching off from your devices."},
+ {k:"reading",lvl:"B1",title:"How to spot fake news",tag:"Class",url:"https://learnenglish.britishcouncil.org/free-resources/reading/b1/how-spot-fake-news",v:"fake",note:"Signs that a story is not true. Words are in three themes: fake news, checking information, warning signs."},
+ {k:"listening",lvl:"B1",title:"An interview about listening skills",tag:"Level test",url:BC_L+"b1/interview-about-listening-skills",note:"An English teacher on how to improve listening. Also used in the 16 November lesson."},
+ {k:"listening",lvl:"B2",title:"Joining a gym",tag:"Level test",url:BC_L+"b2/joining-gym",note:"A receptionist and a customer talk about membership. Try it again: numbers and times are the tricky part."},
+ {k:"listening",lvl:"B2",title:"Office party planning",tag:"Level test",url:BC_L+"b2/office-party-planning",note:"A phone call between a colleague and an event planner."}
+];
+let libKind="all";
+function renderLib(){
+  $("#libChips").innerHTML=[["all","All"],["listening","Listening"],["reading","Reading"]].map(([k,n])=>`<button class="chip ${libKind===k?"on":""}" data-k="${k}">${n} (${k==="all"?LIB.length:LIB.filter(x=>x.k===k).length})</button>`).join("");
+  $("#libList").innerHTML=LIB.filter(x=>libKind==="all"||x.k===libKind).map(x=>{
+    const th=x.v&&VOCAB.find(t=>t.id===x.v);
+    return `<div class="card libcard"><div><span class="pill ${x.k==="listening"?"b":"v"}">${x.k==="listening"?"Listening":"Reading"}</span><span class="pill">${x.lvl}</span><span class="pill o">${x.tag}</span></div>
+    <h3>${x.title}</h3><p>${x.note}</p>
+    <div class="toolbar"><a class="btn pri" href="${x.url}" target="_blank" rel="noopener">Open on British Council</a>${th?`<button class="btn" data-go="vocab" data-theme="${th.id}">Words (${th.words.length})</button>`:""}</div></div>`}).join("");
+}
+$("#libChips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){libKind=c.dataset.k;renderLib()}});
+renderLib();
 
 /* ---------- QUIZ ---------- */
 function shuffle(a){return a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
@@ -1117,24 +1256,46 @@ const PTASKS=[
  {title:"Task 2: complete the message",intro:"Dinara writes to a friend. Use the Present Simple or the Present Continuous.",list:false,parts:[
   ["Hi Anna! I ",["write",["am writing","’m writing"],"This is happening now."]," to you from London. I ",["stay",["am staying","’m staying"],"Temporary: only two weeks."]," here for two weeks. Usually I ",["work",["work"],"Usually = a habit."]," in an office, but this week I ",["take",["am taking","’m taking"],"this week = temporary."]," an English course. My classes ",["start",["start"],"every day = routine; classes (they) take no -s."]," at nine every day. My teacher ",["speak",["speaks"],"A general fact; the teacher (one person) takes -s."]," very clearly. Right now I ",["sit",["am sitting","’m sitting"],"Right now."]," in a café and it ",["rain",["is raining","’s raining"],"Happening now."],". I ",["want",["want"],"want is a state verb: Present Simple."]," to see you soon!"]]}];
 const pNorm=v=>v.toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s+/g," ").trim();
-function renderPTask(i){
-  const t=PTASKS[i],box=$(`#ptasks [data-t="${i}"]`);let n=0;
-  const line=p=>p.map(x=>typeof x==="string"?x:`<span class="pgap"><input type="text" data-g="${n++}" size="14" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gap ${n}: ${x[0]}"> <i>(${x[0]})</i><span class="gfb"></span></span>`).join("");
-  box.innerHTML=`<h4>${t.title}</h4><p>${t.intro}</p>`+(t.list?`<ol>${t.parts.map(p=>`<li>${line(p)}</li>`).join("")}</ol>`:`<p class="ptext">${t.parts.map(line).join("")}</p>`)+`<div class="toolbar"><button class="btn pri" data-act="check">Check answers</button><button class="btn" data-act="reset">Start over</button><span class="score" aria-live="polite"></span></div>`;
+const PASTTASKS=[
+ {title:"Task 1: put the verb in the Past Simple",intro:"Type the missing words. Regular verbs end in -ed. Many common verbs are irregular: learn them.",list:true,parts:[
+  ["Yesterday I ",["visit",["visited"],"Regular verb: visit + -ed."]," my grandmother."],
+  ["We ",["go",["went"],"Irregular: go → went."]," to the cinema last Friday."],
+  ["She ",["not / like",["didn’t like","did not like"],"Negative: didn’t + base verb."]," the film."],
+  ["He ",["buy",["bought"],"Irregular: buy → bought."]," a new phone two days ago."],
+  ["",["you / see",["Did you see"],"Question: Did + subject + base verb."]," the match last night?"],
+  ["They ",["stop",["stopped"],"One short vowel + one consonant: double it (stop → stopped)."]," at a café after the walk."],
+  ["I ",["write",["wrote"],"Irregular: write → wrote."]," an email and ",["send",["sent"],"Irregular: send → sent."]," it before lunch."],
+  ["Where ",["you / go",["did you go"],"Question word + did + subject + base verb."]," on holiday last year?"],
+  ["My brother ",["not / come",["didn’t come","did not come"],"After didn’t the verb stays in the base form: come, not came."]," to the party."],
+  ["The film ",["start",["started"],"Regular: start + -ed."]," at eight and ",["finish",["finished"],"Regular: finish + -ed."]," at ten."]]},
+ {title:"Task 2: my weekend",intro:"Complete the story with the Past Simple. Write about your own weekend afterwards.",list:false,parts:[
+  ["Last Saturday I ",["wake up",["woke up"],"Irregular: wake → woke."]," late. I ",["have",["had"],"Irregular: have → had."]," a big breakfast and then I ",["go",["went"],"Irregular: go → went."]," to the park with my friend. We ",["meet",["met"],"Irregular: meet → met."]," her sister there. We ",["not / stay",["didn’t stay","did not stay"],"Negative: didn’t + base verb."]," long because it ",["start",["started"],"Regular: start + -ed."]," to rain. On the way home I ",["buy",["bought"],"Irregular: buy → bought."]," some flowers. In the evening I ",["cook",["cooked"],"Regular: cook + -ed."]," dinner and ",["watch",["watched"],"Regular: watch + -ed."]," a film. I ",["feel",["felt"],"Irregular: feel → felt."]," very happy."]]},
+ {title:"Task 3: the fairy photographs (after the reading)",intro:"Complete the summary of “The legend of fairies” with the Past Simple.",list:false,parts:[
+  ["In 1917, 16-year-old Elsie Wright ",["take",["took"],"Irregular: take → took."]," two photos of her cousin with fairies. Some experts ",["think",["thought"],"Irregular: think → thought."]," the photos ",["be",["were"],"Plural subject (photos): were."]," fake, but Arthur Conan Doyle ",["believe",["believed"],"Regular: believe + -d."]," they were real. He ",["publish",["published"],"Regular: publish + -ed."]," the pictures in a magazine in 1920. Years later the girls ",["admit",["admitted"],"Regular: admit → admitted (double t)."]," the truth. Elsie ",["copy",["copied"],"Consonant + y: change y to -ied."]," pictures of dancers from a book to make the fairies."]]}
+];
+function mkTasks(sel,T){
+  const root=$(sel);
+  const draw=i=>{
+    const t=T[i],box=root.querySelector(`[data-t="${i}"]`);let n=0;
+    const line=p=>p.map(x=>typeof x==="string"?x:`<span class="pgap"><input type="text" data-g="${n++}" size="14" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gap ${n}: ${x[0]}"> <i>(${x[0]})</i><span class="gfb"></span></span>`).join("");
+    box.innerHTML=`<h4>${t.title}</h4><p>${t.intro}</p>`+(t.list?`<ol>${t.parts.map(p=>`<li>${line(p)}</li>`).join("")}</ol>`:`<p class="ptext">${t.parts.map(line).join("")}</p>`)+`<div class="toolbar"><button class="btn pri" data-act="check">Check answers</button><button class="btn" data-act="reset">Start over</button><span class="score" aria-live="polite"></span></div>`;
+  };
+  root.innerHTML=T.map((_,i)=>`<div class="gap ptask" data-t="${i}"></div>`).join("");
+  T.forEach((_,i)=>draw(i));
+  root.addEventListener("input",e=>{const b=e.target.closest(".ptask");if(b)b.querySelector(".toolbar .score").textContent=""});
+  root.addEventListener("click",e=>{
+    const b=e.target.closest("[data-act]");if(!b)return;
+    const box=b.closest(".ptask"),i=+box.dataset.t;
+    if(b.dataset.act==="reset"){draw(i);return}
+    const inputs=[...box.querySelectorAll("input")],out=box.querySelector(".toolbar .score"),empty=inputs.filter(x=>!x.value.trim()).length;
+    if(empty){out.textContent=`Fill in all the gaps first (${empty} left).`;return}
+    const gaps=T[i].parts.flat().filter(x=>typeof x!=="string");let n=0;
+    inputs.forEach((x,j)=>{const [,answers,why]=gaps[j],ok=answers.some(a=>pNorm(a)===pNorm(x.value));if(ok)n++;x.className=ok?"right":"wrong";x.disabled=true;x.parentNode.querySelector(".gfb").textContent=ok?" ✔":` ✘ ${answers[0]}. ${why}`});
+    out.textContent=`Score: ${n} / ${gaps.length}`;
+  });
 }
-$("#ptasks").innerHTML=PTASKS.map((_,i)=>`<div class="gap ptask" data-t="${i}"></div>`).join("");
-PTASKS.forEach((_,i)=>renderPTask(i));
-$("#ptasks").addEventListener("input",e=>{const b=e.target.closest(".ptask");if(b)b.querySelector(".toolbar .score").textContent=""});
-$("#ptasks").addEventListener("click",e=>{
-  const b=e.target.closest("[data-act]");if(!b)return;
-  const box=b.closest(".ptask"),i=+box.dataset.t;
-  if(b.dataset.act==="reset"){renderPTask(i);return}
-  const inputs=[...box.querySelectorAll("input")],out=box.querySelector(".toolbar .score"),empty=inputs.filter(x=>!x.value.trim()).length;
-  if(empty){out.textContent=`Fill in all the gaps first (${empty} left).`;return}
-  const gaps=PTASKS[i].parts.flat().filter(x=>typeof x!=="string");let n=0;
-  inputs.forEach((x,j)=>{const [,answers,why]=gaps[j],ok=answers.some(a=>pNorm(a)===pNorm(x.value));if(ok)n++;x.className=ok?"right":"wrong";x.disabled=true;x.parentNode.querySelector(".gfb").textContent=ok?" ✔":` ✘ ${answers[0]}. ${why}`});
-  out.textContent=`Score: ${n} / ${gaps.length}`;
-});
+mkTasks("#ptasks",PTASKS);
+mkTasks("#pasttasks",PASTTASKS);
 
 /* ---------- GRAMMAR CHIPS ---------- */
 const GR=[
