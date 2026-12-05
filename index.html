@@ -352,7 +352,7 @@ table.t th,table.t td{padding-left:5px;padding-right:5px;overflow-wrap:anywhere}
 <!-- LIBRARY -->
 <section class="page" id="library">
   <h1>Listening &amp; Reading</h1>
-  <p class="lead">Every listening and reading we have used, in one place. Open the original on the British Council website, or jump to the words from it.</p>
+  <p class="lead">Every listening and reading we have used, in one place. Open the original, or jump to the words from it.</p>
   <div class="chips" id="libChips"></div>
   <div class="grid g2" id="libList"></div>
 </section>
@@ -1018,6 +1018,69 @@ const VOCAB=[
   ["While (= although)","хотя"],
   ["Plot twist","неожиданный поворот сюжета"]
  ]},
+ {id:"friendmail",title:"An email from a friend (A2)",group:"reading",wip:true,prep:7,url:"https://learnenglish.britishcouncil.org/free-resources/reading/a2/email-friend",icon:"",cls:"o",words:[
+  ["Sounds like","звучит как (That sounds like a good idea)"],
+  ["Move in","въехать, заселиться"],
+  ["Catch up","встретиться и поделиться новостями"],
+  ["Keep going","продолжать идти, не останавливаться"],
+  ["Let me know","дай мне знать, сообщи мне"],
+  ["Each other","друг друга"],
+  ["Be excited about","радоваться, ждать с волнением"],
+  ["Quick","быстрый, короткий"],
+  ["Why don’t you…?","почему бы тебе не…? (приглашение)"],
+  ["Since","с тех пор как"],
+  ["Finally","наконец-то"],
+  ["Hear all about","услышать всё о"],
+  ["A bit","немного"],
+  ["Difficult to find","трудно найти"],
+  ["Strange","странный"],
+  ["Turn left","повернуть налево"],
+  ["Post office","почта (отделение)"],
+  ["Side street","боковая улочка, переулок"],
+  ["Get lost","заблудиться"],
+  ["Come and get you","прийти и забрать тебя"],
+  ["For a long time","долгое время, давно"]
+ ]},
+ {id:"marstrip",title:"Going to Mars (B1)",group:"listening",wip:true,prep:6,url:"https://elllo.org/english/1401/1432-JohnSarah-Mars.htm",icon:"",cls:"o",words:[
+  ["I see what you mean","я понимаю, что ты имеешь в виду"],
+  ["Vaccine","вакцина, прививка"],
+  ["Come to mind","приходить на ум"],
+  ["Go on and on","продолжаться бесконечно"],
+  ["Get rid of","избавиться от"],
+  ["Agree to disagree","остаться каждый при своём мнении"],
+  ["Space travel","космические путешествия"],
+  ["Hope","надежда"],
+  ["Unite","объединять"],
+  ["Common goal","общая цель"],
+  ["Certainly","конечно, безусловно"],
+  ["Space station","космическая станция"],
+  ["Joint effort","совместные усилия"],
+  ["The Moon","Луна"],
+  ["Earth","Земля (планета)"],
+  ["Education","образование"],
+  ["Clean water","чистая вода"],
+  ["Rich","богатый"],
+  ["Poor","бедный"],
+  ["Cost","стоимость; стоить"],
+  ["Cheap","дешёвый"],
+  ["War","война"],
+  ["Government","правительство"],
+  ["Military","армия, военные"],
+  ["Involved","участвующий, вовлечённый"],
+  ["In terms of","с точки зрения, что касается"],
+  ["Compare to","сравнивать с"],
+  ["Disease","болезнь"],
+  ["Malaria","малярия"],
+  ["Disagree","не соглашаться"],
+  ["Strongly","твёрдо, решительно"],
+  ["Outer space","открытый космос"],
+  ["Medicine","лекарство, медицина"],
+  ["Housing","жильё"],
+  ["Get mad at","разозлиться на"],
+  ["Protect","защищать"],
+  ["Illness","болезнь, недуг"],
+  ["Even though","хотя, несмотря на то что"]
+ ]},
  {id:"answers",title:"Useful phrases from your answers",icon:"",cls:"o",words:[
   ["Pay close attention","уделять пристальное внимание"],
   ["Exhausted","измотанный, совершенно без сил"],
@@ -1174,6 +1237,8 @@ const VT={
  venue:"NNNVNNANNPNNNPNPNAVAN",study:"NNPPPVNVNPNNNNNVNVNPP",answers:"PAVPAAPPLLPNAALPAAVAVNV",
  fairies:"NNVVNNVVANNAVVVVVVPPPPNNLNNNNAPNAVNPVNNN",
  martian:"NNNNNNNNNNNANNVVNNANNNAAVANVPVLAPPNNANALAPAVPANLN",
+ friendmail:"VVVVPPPAPLLVLPAVNNVPP",
+ marstrip:"PNVVVPNNVNLNNNNNNAANANNNAPVNNVLNNNVVNL",
  oldfriend:"PVNAPVPVVNPAVNPAPPPNPPPL"
 };
 const TYPES=[["V","Verbs and phrasal verbs"],["A","Adjectives"],["N","Nouns"],["P","Phrases and collocations"],["L","Adverbs and linking words"]];
@@ -1227,6 +1292,8 @@ $("#fShuffle").onclick=()=>{deck.sort(()=>Math.random()-.5);fi=0;flip=false;show
 
 /* ---------- LIBRARY ---------- */
 const LIB=[
+ {k:"reading",lvl:"A2",title:"An email from a friend",tag:"For 7 December",url:"https://learnenglish.britishcouncil.org/free-resources/reading/a2/email-friend",v:"friendmail",note:"Gregor writes to Samia about meeting at the weekend. True or false, then put the words in order."},
+ {k:"listening",lvl:"B1",title:"Going to Mars",tag:"For 7 December",url:"https://elllo.org/english/1401/1432-JohnSarah-Mars.htm",v:"marstrip",note:"ELLLO. John and Sarah discuss whether we should go to Mars. Listen first, then open the script. Quiz: 5 questions."},
  {k:"reading",lvl:"B1",title:"The Martian: a book review",tag:"4 December",url:"https://learnenglish.britishcouncil.org/free-resources/reading/b1/martian-book-review",v:"martian",note:"A review of the book about an astronaut alone on Mars. Match the missing sentences, then choose the best definition. Preparation words: 12."},
  {k:"listening",lvl:"B1",title:"Meeting an old friend",tag:"2 December · in progress",url:"https://learnenglish.britishcouncil.org/free-resources/listening/b1/meeting-old-friend",v:"oldfriend",note:"Two old friends meet by chance. Good for Past Simple in real speech. Preparation words: 6. Words from Tasks 1 and 2 are included."},
  {k:"reading",lvl:"B1",title:"The legend of fairies",tag:"2 December · in progress",url:"https://learnenglish.britishcouncil.org/free-resources/reading/b1/legend-fairies",v:"fairies",note:"Where fairy stories come from, and the famous fairy photographs of 1917. Preparation words: 9. Words from Tasks 1 and 2 are included."},
@@ -1247,7 +1314,7 @@ function renderLib(){
     const th=x.v&&VOCAB.find(t=>t.id===x.v);
     return `<div class="card libcard"><div><span class="pill ${x.k==="listening"?"b":"v"}">${x.k==="listening"?"Listening":"Reading"}</span><span class="pill">${x.lvl}</span><span class="pill o">${x.tag}</span></div>
     <h3>${x.title}</h3><p>${x.note}</p>
-    <div class="toolbar"><a class="btn pri" href="${x.url}" target="_blank" rel="noopener">Open on British Council</a>${th?`<button class="btn" data-go="vocab" data-theme="${th.id}">Words (${th.words.length})</button>`:""}</div></div>`}).join("");
+    <div class="toolbar"><a class="btn pri" href="${x.url}" target="_blank" rel="noopener">Open on ${x.url.includes("elllo.org")?"ELLLO":"British Council"}</a>${th?`<button class="btn" data-go="vocab" data-theme="${th.id}">Words (${th.words.length})</button>`:""}</div></div>`}).join("");
 }
 $("#libChips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){libKind=c.dataset.k;renderLib()}});
 renderLib();
